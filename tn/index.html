@@ -140,6 +140,15 @@ nav a:hover{color:var(--ink)}
 :root[data-theme=dark] .svc h3{color:#8cc0f2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc h3{color:#8cc0f2}}
 .svc p{margin:0;color:var(--mute)}
+.price{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px;color:var(--mute)}
+.price b{font-family:"Readex Pro",sans-serif;font-size:22px;color:var(--ink)}
+.svc .hi .price{border-color:rgba(255,255,255,.35);color:var(--on)}
+.svc .hi .price b{color:var(--on)}
+.pack{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;background:var(--bg);border:2px solid var(--red);border-radius:16px;padding:22px}
+.pack h3{font-size:21px;margin-bottom:4px}
+.pack p{margin:0;color:var(--mute)}
+.pack .price{margin:0;padding:0;border:0}
+.note{margin:14px 0 0;color:var(--mute);font-size:15px}
 .svc .hi{grid-column:1/-1;background:var(--blue);border-color:var(--blue);color:var(--on);padding:28px}
 .svc .hi h3{color:var(--on)!important;font-size:clamp(22px,2.4vw,28px)}
 .svc .hi p{color:var(--on);opacity:.92;max-width:75ch;font-size:18px}
@@ -148,11 +157,13 @@ nav a:hover{color:var(--ink)}
 <section class="band" id="services"><div class="wrap">
   <h2 style="margin-bottom:24px">شنوّة نجم نركّبلك</h2>
   <div class="svc">
-    <div class="hi"><h3>ما عادش تكتب الكوموندات بيدك</h3><p>كل كوموند تجيك من الـ DM، الـ page ولا الـ site تتسجّل وحدها في Google Sheet ولا dashboard: الاسم، النومرو، العنوان والمنتوج. ما عادش copier-coller، ما عادش أغلاط في النومرو ولا العنوان، والكوموندات الكل تلقاهم في بلاصة وحدة، حاضرين باش تبعثهم لشركة التوصيل.</p></div>
-    <div><h3>Assistant يجاوب في الـ DM</h3><p>يجاوب على الأسعار، التوصيل والمنتوجات بالدارجة وبالفرنسي، يسجّل الكوموند، والأسئلة الصعيبة يخلّيهالك انت.</p></div>
-    <div><h3>Message واتساب قبل التوصيل</h3><p>كي الكولي يخرج، الكليون يوصلو message على واتساب، ولا SMS كان ما عندوش واتساب، باش يكون حاضر وما يرفضش.</p></div>
-    <div><h3>Pub Facebook تخدم على الصحيح</h3><p>Pixel و Conversions API مركّبين كيما يلزم، باش Facebook يعرف شكون شرى بالحق ويجيبلك كليون كيفو.</p></div>
+    <div class="hi"><h3>ما عادش تكتب الكوموندات بيدك</h3><p>كل كوموند تجيك من الـ DM، الـ page ولا الـ site تتسجّل وحدها في Google Sheet ولا dashboard: الاسم، النومرو، العنوان والمنتوج. ما عادش copier-coller، ما عادش أغلاط في النومرو ولا العنوان، والكوموندات الكل تلقاهم في بلاصة وحدة، حاضرين باش تبعثهم لشركة التوصيل.</p><div class="price">يبدا من <b class="num">250 DT</b> + <span class="num">30 DT</span> في الشهر</div></div>
+    <div><h3>Assistant يجاوب في الـ DM</h3><p>يجاوب على الأسعار، التوصيل والمنتوجات بالدارجة وبالفرنسي، يسجّل الكوموند، والأسئلة الصعيبة يخلّيهالك انت.</p><div class="price">يبدا من <b class="num">600 DT</b> + <span class="num">100 DT</span> في الشهر</div></div>
+    <div><h3>Message واتساب قبل التوصيل</h3><p>كي الكولي يخرج، الكليون يوصلو message على واتساب، ولا SMS كان ما عندوش واتساب، باش يكون حاضر وما يرفضش.</p><div class="price">يبدا من <b class="num">300 DT</b> + <span class="num">40 DT</span> في الشهر، وكلفة الـ messages متاع واتساب على حدة</div></div>
+    <div><h3>Pub Facebook تخدم على الصحيح</h3><p>Pixel و Conversions API مركّبين كيما يلزم، باش Facebook يعرف شكون شرى بالحق ويجيبلك كليون كيفو.</p><div class="price">السوم على حساب الـ site متاعك</div></div>
   </div>
+  <div class="pack"><div><h3>الـ Pack الكامل</h3><p>الـ assistant، messages واتساب قبل التوصيل والكوموندات في Google Sheet.</p></div><div class="price">حوالي <b class="num">1100 DT</b> + <span class="num">150 DT</span> في الشهر</div></div>
+  <p class="note">الشهرية فيها الـ hébergement، الذكاء الاصطناعي والمتابعة. السوم النهائي نقولهولك بعد ما نفهمو خدمتك.</p>
 </div></section>
 
 <style>
