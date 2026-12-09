@@ -108,7 +108,7 @@ nav a:hover{color:var(--ink)}
     <li>تفيق الصباح تلقى برشا messages ما تجاوبتش، وبرشا منهم مشاو شراو من عند غيرك.</li>
     <li>نهارك الكل تجاوب على نفس الأسئلة: بقدّاش؟ فمّا توصيل؟ وقتاش توصل؟</li>
     <li>الكولي يرجع خاطر الكليون نسى الكوموند، ولا ما جاوبش الليفرور.</li>
-    <li>الكوموندات مفرّقة بين الـ DM، الـ page والـ site، وتضيّع فيهم.</li>
+    <li>تعاود تكتب كل كوموند بيدك، والكوموندات مفرّقة بين الـ DM، الـ page والـ site، وتضيّع فيهم.</li>
   </ul>
 </div></section>
 
@@ -120,14 +120,17 @@ nav a:hover{color:var(--ink)}
 :root[data-theme=dark] .svc h3{color:#8cc0f2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .svc h3{color:#8cc0f2}}
 .svc p{margin:0;color:var(--mute)}
+.svc .hi{grid-column:1/-1;background:var(--blue);border-color:var(--blue);color:var(--on);padding:28px}
+.svc .hi h3{color:var(--on)!important;font-size:clamp(22px,2.4vw,28px)}
+.svc .hi p{color:var(--on);opacity:.92;max-width:75ch;font-size:18px}
 @media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="services"><div class="wrap">
   <h2 style="margin-bottom:24px">شنوّة نجم نركّبلك</h2>
   <div class="svc">
+    <div class="hi"><h3>ما عادش تكتب الكوموندات بيدك</h3><p>كل كوموند تجيك من الـ DM، الـ page ولا الـ site تتسجّل وحدها في Google Sheet ولا dashboard: الاسم، النومرو، العنوان والمنتوج. ما عادش copier-coller، ما عادش أغلاط في النومرو ولا العنوان، والكوموندات الكل تلقاهم في بلاصة وحدة، حاضرين باش تبعثهم لشركة التوصيل.</p></div>
     <div><h3>Assistant يجاوب في الـ DM</h3><p>يجاوب على الأسعار، التوصيل والمنتوجات بالدارجة وبالفرنسي، يسجّل الكوموند، والأسئلة الصعيبة يخلّيهالك انت.</p></div>
     <div><h3>Message واتساب قبل التوصيل</h3><p>كي الكولي يخرج، الكليون يوصلو message على واتساب، ولا SMS كان ما عندوش واتساب، باش يكون حاضر وما يرفضش.</p></div>
-    <div><h3>الكوموندات الكل في بلاصة وحدة</h3><p>كل كوموند تتسجّل وحدها في Google Sheet ولا dashboard، من غير copier-coller.</p></div>
     <div><h3>Pub Facebook تخدم على الصحيح</h3><p>Pixel و Conversions API مركّبين كيما يلزم، باش Facebook يعرف شكون شرى بالحق ويجيبلك كليون كيفو.</p></div>
   </div>
 </div></section>
