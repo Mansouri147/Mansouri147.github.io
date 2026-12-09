@@ -132,7 +132,7 @@ nav a:hover{color:var(--ink)}
 @media(max-width:600px){.case{grid-template-columns:minmax(0,1fr)}.case .chips{grid-column:auto}}
 </style>
 <section class="band" id="work"><div class="wrap">
-  <div class="head"><h2>Built and running for ELYAN</h2><p>ELYAN sells perfume across Tunisia through Instagram, Facebook and its own site, with cash on delivery. I'm the only technical person, so every system below is mine, from the database to the ads tracking.</p></div>
+  <div class="head"><h2>Built and tested on ELYAN</h2><p>ELYAN sells perfume across Tunisia through Instagram, Facebook and its own site, with cash on delivery. I'm the only technical person, so every system below is mine, from the database to the ads tracking, and each one was tested with real customers.</p></div>
   <div id="cases"></div>
 </div></section>
 
@@ -235,7 +235,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <script>
 {
   const cases=[
-    {t:"AI reply assistant",s:"Instagram and Messenger",d:["A webhook on the store's Node.js backend receives every Instagram and Messenger message through the Meta API","An LLM (Llama 3.3 70B on Groq) writes the answer in Tunisian dialect mixed with French, the way customers actually write"],k:["Node.js","Express","Meta Graph API","Groq","Llama 3.3","Railway"]},
+    {t:"AI reply assistant",s:"Instagram and Messenger",d:["A webhook on the store's Node.js backend receives every Instagram and Messenger message through the Meta API","An LLM (Llama 3.3 70B on Groq) writes the answer in Tunisian dialect mixed with French, the way customers actually write","Ran on ELYAN's real DMs and brought in sales"],k:["Node.js","Express","Meta Graph API","Groq","Llama 3.3","Railway"]},
     {t:"Delivery notifications",s:"WhatsApp with SMS fallback",d:["When the delivery company marks a parcel in transit, a Make scenario finds the order and the customer","Sends a WhatsApp template message in Tunisian Arabic telling them their order is on its way","Falls back to an SMS through Twilio when WhatsApp can't reach the number"],k:["Make","WhatsApp Cloud API","Twilio","Webhooks"]},
     {t:"Store and order system",s:"elyan.store",d:["React, Express and PostgreSQL store with a one-step cash-on-delivery order form instead of a cart","Security audit and fixes, including locking down admin API routes","A sync script that pulls orders from the order-management platform into my own admin dashboard"],k:["React","Express","PostgreSQL","Railway","REST APIs"]},
     {t:"Ads tracking",s:"Meta Pixel and Conversions API",d:["Server-side Conversions API next to the Pixel, so Meta sees purchases the browser misses","Found that the inline order form hid checkout starts from Meta, and fixed it by firing InitiateCheckout when the customer starts typing"],k:["Meta Pixel","Conversions API","Node.js"]},
