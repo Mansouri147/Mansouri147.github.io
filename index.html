@@ -41,7 +41,7 @@ nav b{font-size:18px;margin-right:auto}
 nav a{text-decoration:none;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
 nav a:hover{color:var(--ink)}
 </style>
-<nav><div class="wrap"><b>Ala Mansouri</b><a href="#work">Work</a><a href="#services">Services</a><a href="#tools">Tools</a><a href="#contact">Contact</a><a href="tn/" lang="ar" dir="rtl">بالدارجة</a></div></nav>
+<nav><div class="wrap"><b>Ala Mansouri</b><a href="#real">Real DMs</a><a href="#work">Work</a><a href="#services">Services</a><a href="#tools">Tools</a><a href="#contact">Contact</a><a href="tn/" lang="ar" dir="rtl">بالدارجة</a></div></nav>
 
 <style>
 .hero{display:grid;gap:28px 48px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"fig title" "fig cta";align-items:start}
@@ -117,6 +117,26 @@ nav a:hover{color:var(--ink)}
     </dl>
   </div>
 </div></header>
+
+<style>
+.real{background:var(--panel);border-block:1px solid var(--line)}
+.real .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.real .top p{color:var(--mute);margin:0}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;border-radius:22px;border:6px solid #0b0f16;background:#000}
+.shots figcaption{margin-top:12px;font-size:15px;line-height:1.55}
+.shots figcaption b{display:block;font-size:17px;margin-bottom:2px}
+@media(max-width:860px){.real .top{grid-template-columns:minmax(0,1fr)}.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:8px}.shots figure{flex:0 0 min(78%,320px);scroll-snap-align:start}}
+</style>
+<section class="band real" id="real"><div class="wrap">
+  <div class="top"><h2>The assistant in real DMs</h2><p>Screenshots from ELYAN's Instagram. Replies in purple were written by the AI assistant, in Tunisian dialect. Customer names and photos are hidden.</p></div>
+  <div class="shots">
+    <figure><img src="img/dm-out-of-stock.webp" alt="Instagram DM: a customer asks for a perfume ELYAN doesn't carry and the assistant suggests similar scents" width="720" height="1247" loading="lazy"><figcaption><b>Out of stock, still selling</b>A customer asks for a perfume ELYAN doesn't carry. The assistant says so honestly and suggests scents in the same style.</figcaption></figure>
+    <figure><img src="img/dm-collab.webp" alt="Instagram DM: an influencer offers paid promotion and the assistant asks for her accounts" width="720" height="523" loading="lazy"><figcaption><b>Not every DM is a sale</b>An influencer offers a paid promotion. The assistant thanks her, asks for her accounts and passes it to the owner.</figcaption></figure>
+    <figure><img src="img/dm-reorder.webp" alt="Instagram DM: a happy customer asks for another bottle and the assistant takes the reorder" width="720" height="1227" loading="lazy"><figcaption><b>A customer comes back</b>She loved the perfume and asks for another bottle. The assistant answers warmly and takes the reorder.</figcaption></figure>
+  </div>
+</div></section>
 
 <style>
 #work{border-top:1px solid var(--line)}
