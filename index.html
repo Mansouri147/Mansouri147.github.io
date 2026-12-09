@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ala Mansouri Automation</title>
+<meta name="claude:search" content="A one-page portfolio for an AI automation developer who builds chatbots, WhatsApp order flows and store integrations for e-commerce. The first screen shows a workflow canvas with connected nodes, like an automation tool, beside a short introduction and contact buttons. Below are case studies, earlier work, services, tools and a contact band. Also known as a freelancer portfolio or personal website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: calm, exact, a specialist's plate
+   IDEA an automation canvas: the work shown as the actual workflows, node by node
+   PICTURE two live ELYAN workflows drawn as nodes and connectors on a dot grid
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for flows, carmine #c1121f for the trigger and the ask
+   TYPE Literata 600 display + Literata text
+   LAYOUT laptop: canvas left 60%, intro right; phone: title, canvas, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--mute:light-dark(#555c6b,#a3abba);--line:light-dark(#dfe3ea,#2a303b);--panel:light-dark(#f4f6f9,#151a22);--blue:light-dark(#0b4f8a,#79b4ee);--red:light-dark(#c1121f,#ff6b72);--on:light-dark(#ffffff,#0f1217)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:8px;font:600 16px Literata,Georgia,serif;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:var(--on)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-size:18px;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap"><b>Ala Mansouri</b><a href="#work">Work</a><a href="#services">Services</a><a href="#tools">Tools</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{display:grid;gap:28px 48px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"fig title" "fig cta";align-items:start}
+.hero .title{grid-area:title;align-self:end}
+.hero .cta{grid-area:cta}
+.hero .canvas{grid-area:fig}
+.title h1{font-size:clamp(34px,4.2vw,52px)}
+.title p{color:var(--mute);font-size:17px;margin-top:16px}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.cta dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.cta dt{color:var(--mute)}
+.cta dd{margin:0;overflow-wrap:anywhere}
+.canvas{background-color:var(--panel);background-image:radial-gradient(color-mix(in srgb,var(--mute) 35%,transparent) 1px,transparent 1.2px);background-size:18px 18px;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,28px);display:grid;gap:26px}
+.flow h4{margin:0 0 10px;font-size:15px;color:var(--red);font-weight:600}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;align-items:stretch}
+.node{flex:1 1 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 1px 0 var(--line);font-size:14px;line-height:1.35}
+.node b{display:block;font-size:15px}
+.node span{color:var(--mute)}
+.node.t{border-color:var(--red);border-width:1.5px}
+.node i{display:block;width:22px;height:22px;border-radius:6px;background:var(--blue);margin-bottom:8px;position:relative}
+.node.t i{background:var(--red)}
+.node i::after{content:"";position:absolute;inset:6px;border:2px solid var(--on);border-radius:50%}
+.arr{flex:0 0 26px;align-self:center;height:2px;background:var(--blue);position:relative;overflow:visible}
+.arr::before{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--blue);border-right:0}
+.arr::after{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--red);animation:run 2.4s linear infinite}
+@keyframes run{from{left:0;opacity:0}20%{opacity:1}to{left:calc(100% - 8px);opacity:0}}
+.flow small{display:block;margin-top:10px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "fig" "cta"}}
+@media(max-width:600px){.flow ol{flex-direction:column}.arr{flex:0 0 20px;width:2px;height:auto;align-self:center}.arr::before{right:auto;top:auto;bottom:-1px;left:-4px;border:5px solid transparent;border-top-color:var(--blue);border-bottom:0}.arr::after{left:-3px;animation-name:down}@keyframes down{from{top:0;opacity:0}20%{opacity:1}to{top:calc(100% - 8px);opacity:0}}}
+</style>
+<header class="band"><div class="wrap hero">
+  <div class="title">
+    <h1>I build AI automations for online shops.</h1>
+    <p>Chatbots for Instagram, Messenger and WhatsApp, order and delivery notifications, and the integrations between your store, your ads and your tools. Fullstack developer for 5 years, and founder of ELYAN, a fragrance brand in Tunisia where I built and run every system myself.</p>
+  </div>
+  <div class="canvas" aria-label="Two automation workflows built for ELYAN">
+    <div class="flow">
+      <h4>AI reply assistant</h4>
+      <ol>
+        <li class="node t"><i></i><b>New DM</b><span>Instagram or Messenger</span></li>
+        <li class="arr" aria-hidden="true"></li>
+        <li class="node"><i></i><b>Webhook</b><span>Node.js on Railway</span></li>
+        <li class="arr" aria-hidden="true"></li>
+        <li class="node"><i></i><b>LLM reply</b><span>Tunisian dialect and French</span></li>
+        <li class="arr" aria-hidden="true"></li>
+        <li class="node"><i></i><b>Answer sent</b><span>Meta Graph API</span></li>
+      </ol>
+    </div>
+    <div class="flow">
+      <h4>Delivery notifications</h4>
+      <ol>
+        <li class="node t"><i></i><b>In transit</b><span>Colissimo status</span></li>
+        <li class="arr" aria-hidden="true"></li>
+        <li class="node"><i></i><b>Make scenario</b><span>Match order and customer</span></li>
+        <li class="arr" aria-hidden="true"></li>
+        <li class="node"><i></i><b>WhatsApp</b><span>Cloud API template</span></li>
+        <li class="arr" aria-hidden="true"></li>
+        <li class="node"><i></i><b>SMS fallback</b><span>Twilio</span></li>
+      </ol>
+      <small>Both workflows were built for ELYAN's cash-on-delivery orders.</small>
+    </div>
+  </div>
+  <div class="cta">
+    <div class="row">
+      <a class="btn red" href="https://wa.me/21693038620">Message me on WhatsApp</a>
+      <button class="btn" id="copyMail" type="button">Copy email</button>
+    </div>
+    <dl>
+      <dt>Email</dt><dd>ala14.man@gmail.com</dd>
+      <dt>WhatsApp</dt><dd>+216 93 038 620</dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/Mansouri147">github.com/Mansouri147</a></dd>
+      <dt>Languages</dt><dd>English, French, Arabic (Tunisian and other dialects)</dd>
+    </dl>
+  </div>
+</div></header>
+
+<style>
+#work{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.head p{color:var(--mute);margin:0}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.8fr);gap:14px 40px;padding:28px 0;border-top:1px solid var(--line)}
+.case h3 em{display:block;font-style:normal;font-size:15px;color:var(--red);margin-top:8px;letter-spacing:0}
+.case ul{margin:0;padding-left:18px}
+.case li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;background:var(--panel)}
+@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.case .chips{grid-column:2}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.case{grid-template-columns:minmax(0,1fr)}.case .chips{grid-column:auto}}
+</style>
+<section class="band" id="work"><div class="wrap">
+  <div class="head"><h2>Built and running for ELYAN</h2><p>ELYAN sells perfume across Tunisia through Instagram, Facebook and its own site, with cash on delivery. I'm the only technical person, so every system below is mine, from the database to the ads tracking.</p></div>
+  <div id="cases"></div>
+</div></section>
+
+<style>
+#earlier{background:var(--panel);border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.job h3{margin-bottom:4px}
+.job .when{color:var(--mute);font-size:15px;margin-bottom:12px;white-space:nowrap}
+.job ul{margin:0;padding-left:18px}
+.job li{margin-bottom:6px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="earlier"><div class="wrap">
+  <div class="head"><h2>Before ELYAN: production apps</h2><p>Five years shipping software for companies in Tunisia and Germany. This is where the engineering habits behind my automations come from: tests, code review, releases and debugging live systems.</p></div>
+  <div class="two">
+    <div class="job">
+      <h3>Elona Health GmbH, Germany</h3>
+      <div class="when">Sep 2023 to Mar 2026</div>
+      <ul>
+        <li>Two React Native apps on Google Play and the App Store: <a href="https://play.google.com/store/apps/details?id=health.elona.elonatherapy">elona therapy</a> and <a href="https://play.google.com/store/apps/details?id=health.elona.elonaexplore">elona explore</a></li>
+        <li>Website, React admin dashboards and a Node.js backend split into services, on a SQL database</li>
+        <li>Stripe payments and webhooks, push notifications with Firebase, real-time features with WebSockets, Google and Apple sign-in</li>
+        <li>Owned features end to end: design, code, automated tests, review, release branches, Docker and security documentation</li>
+      </ul>
+    </div>
+    <div class="job">
+      <h3>Fulfillment Bridge and Hexastack, Tunisia</h3>
+      <div class="when">2020 to 2023</div>
+      <ul>
+        <li>Fulfillment Bridge: fullstack work on ERP-type systems for e-commerce logistics and order fulfillment</li>
+        <li>Hexastack: built the Elona Health app</li>
+        <li>Product work alongside the code: writing user stories and running work in Jira</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.svc div{padding:22px 0;border-top:1px solid var(--line)}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{color:var(--mute);margin:0}
+.svc h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--blue);margin-right:10px;vertical-align:.08em}
+@media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="services"><div class="wrap">
+  <div class="head"><h2>What I can build for your business</h2><p>Small, clear projects with a fixed scope. You get a working system, a short guide to run it, and the code or scenarios in your own accounts.</p></div>
+  <div class="svc">
+    <div><h3>DM and WhatsApp assistants</h3><p>An AI assistant that answers product, price and delivery questions on Instagram, Messenger or WhatsApp, in your customers' language, and hands the hard conversations to you.</p></div>
+    <div><h3>Order and delivery messages</h3><p>Automatic confirmations and "out for delivery" messages triggered by your store or your courier's status, with an SMS fallback.</p></div>
+    <div><h3>Store, sheet and CRM sync</h3><p>Orders flowing from your store or order platform into Google Sheets, a dashboard or your CRM, with no copy and paste.</p></div>
+    <div><h3>Ads tracking that tells the truth</h3><p>Meta Pixel and Conversions API set up so your campaigns optimize on real checkouts and purchases, including on custom order forms.</p></div>
+  </div>
+</div></section>
+
+<style>
+#tools{background:var(--blue);color:var(--on)}
+#tools h2{margin-bottom:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
+.grid3 h3{font-size:18px;margin-bottom:6px}
+.grid3 p{margin:0;opacity:.9}
+@media(max-width:800px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <h2>Tools I use</h2>
+  <div class="grid3">
+    <div><h3>Automation and AI</h3><p>Make, webhooks, REST APIs, Claude API, Groq with Llama 3.3, Meta Graph API, WhatsApp Cloud API, Twilio</p></div>
+    <div><h3>Code and data</h3><p>Node.js, Express, React, React Native, PostgreSQL, SQL, Docker, Railway, GitHub</p></div>
+    <div><h3>Commerce and media</h3><p>Meta Pixel and Conversions API, Stripe, Cloudinary, Google Drive API, Microsoft Clarity</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact .box{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+#contact p{color:var(--mute);font-size:17px}
+#contact .row{display:flex;flex-wrap:wrap;gap:10px}
+#contact .lines{font-size:17px;line-height:1.9}
+#contact .lines span{white-space:nowrap}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px max(5vw,16px)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:.25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){#contact .box{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap box">
+  <div>
+    <h2>Have a task you repeat every day?</h2>
+    <p>Send me what you do by hand today and which tools you use. I'll reply with what can be automated, how, and how long it takes to build.</p>
+    <div class="row"><a class="btn red" href="https://wa.me/21693038620">WhatsApp</a><button class="btn" id="copyMail2" type="button">Copy email</button></div>
+  </div>
+  <div class="lines">
+    <div><span>ala14.man@gmail.com</span></div>
+    <div><span>+216 93 038 620</span></div>
+    <div><a href="https://github.com/Mansouri147">github.com/Mansouri147</a></div>
+    <div>Based in Tunisia, working remotely</div>
+  </div>
+</div></section>
+<footer><div class="wrap">Ala Mansouri, AI automation and fullstack development</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+  const cases=[
+    {t:"AI reply assistant",s:"Instagram and Messenger",d:["A webhook on the store's Node.js backend receives every Instagram and Messenger message through the Meta API","An LLM (Llama 3.3 70B on Groq) writes the answer in Tunisian dialect mixed with French, the way customers actually write"],k:["Node.js","Express","Meta Graph API","Groq","Llama 3.3","Railway"]},
+    {t:"Delivery notifications",s:"WhatsApp with SMS fallback",d:["When Colissimo marks a parcel in transit, a Make scenario finds the order and the customer","Sends a WhatsApp template message in Tunisian Arabic telling them their order is on its way","Falls back to an SMS through Twilio when WhatsApp can't reach the number"],k:["Make","WhatsApp Cloud API","Twilio","Webhooks"]},
+    {t:"Store and order system",s:"elyan.store",d:["React, Express and PostgreSQL store with a one-step cash-on-delivery order form instead of a cart","Security audit and fixes, including locking down admin API routes","A sync script that pulls orders from the order-management platform into my own admin dashboard"],k:["React","Express","PostgreSQL","Railway","REST APIs"]},
+    {t:"Ads tracking",s:"Meta Pixel and Conversions API",d:["Server-side Conversions API next to the Pixel, so Meta sees purchases the browser misses","Found that the inline order form hid checkout starts from Meta, and fixed it by firing InitiateCheckout when the customer starts typing"],k:["Meta Pixel","Conversions API","Node.js"]},
+    {t:"Content pipeline",s:"In progress",d:["Takes source images from Google Drive and turns them into branded educational posts in Tunisian dialect","Claude API for the writing, Cloudinary for the images, scripts run from the command line","Next step: scheduled posting, so content goes out without manual work"],k:["Claude API","Google Drive API","Cloudinary","Node.js","Python"]}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("cases").innerHTML=cases.map(c=>`<article class="case"><h3>${esc(c.t)}<em>${esc(c.s)}</em></h3><ul>${c.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="chips">${c.k.map(x=>`<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
+  const toast=document.getElementById("toast");
+  let tm=0;
+  const say=m=>{toast.textContent=m;toast.classList.add("show");clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove("show"),2200)};
+  const copy=async()=>{try{await navigator.clipboard.writeText("ala14.man@gmail.com");say("Email copied")}catch(e){say("ala14.man@gmail.com")}};
+  document.getElementById("copyMail").addEventListener("click",copy);
+  document.getElementById("copyMail2").addEventListener("click",copy);
+}
+</script>
+</body>
+</html>
