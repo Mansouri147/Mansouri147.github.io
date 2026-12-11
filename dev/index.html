@@ -4,120 +4,206 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ala-din Mansouri</title>
-<meta name="claude:search" content="A simple personal website of a full-stack developer: a short intro, work history, projects, skills and contact details in one plain column of text with links, like a hand-made developer homepage or online CV.">
+<meta name="claude:search" content="Personal website of a full-stack developer: a sticky side column with name, short intro and section links, and a scrolling column with about, work history, projects, skills and contact. Calm dark green or light theme with mint accents, like a developer homepage or online CV.">
 <meta name="description" content="Ala-din Mansouri, full-stack developer from Tunis. React, React Native, Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fdfdfc,#141414);--ink:light-dark(#1d1d1d,#e6e6e6);--mute:light-dark(#666,#9a9a9a);--link:light-dark(#0a6b45,#6fd3a4);--line:light-dark(#e3e3e3,#2c2c2c)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f9f7,#0d1714);--card:light-dark(#ffffff,#13201c);--ink:light-dark(#13211c,#dce8e2);--mute:light-dark(#56695f,#8ba399);--acc:light-dark(#047857,#6ee7b7);--chip:light-dark(#e3f3eb,#123a2d);--line:light-dark(#dfe7e3,#1f312b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
-main{max-width:700px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:34px;line-height:1.15;margin:0 0 6px}
-h2{font-size:21px;margin:48px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-h3{font-size:17px;margin:0}
-a{color:var(--link)}
-p{margin:0 0 14px}
-.sub{color:var(--mute);margin-bottom:22px}
-.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.row span{color:var(--mute);font-size:15px}
-.item{margin-bottom:24px}
-.item ul{margin:6px 0 0;padding-left:20px}
-.item li{margin:3px 0}
-.small{color:var(--mute);font-size:15px}
-ul.plain{padding-left:20px}
-footer{color:var(--mute);font-size:14px;margin-top:56px;padding-top:14px;border-top:1px solid var(--line)}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.15}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="glow"></div>
+<style>
+#glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--x,30%) var(--y,20%),light-dark(rgba(4,120,87,.07),rgba(110,231,183,.06)),transparent 70%)}
+.wrap{position:relative;z-index:1}
+aside{position:sticky;top:0;height:100vh;padding:80px 0 56px;display:flex;flex-direction:column}
+@media(max-width:960px){aside{position:static;height:auto;padding:56px 0 8px}}
+aside h1{font-size:clamp(38px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+.role{font-size:20px;font-weight:600;margin-top:10px}
+.tag{color:var(--mute);max-width:34ch;margin-top:14px}
+.avail{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px;border-radius:999px;background:var(--chip);font-weight:600;font-size:14.5px;width:fit-content}
+.avail i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.nav{list-style:none;padding:0;margin:48px 0 0}
+.nav a{display:flex;align-items:center;gap:14px;padding:8px 0;color:var(--mute);font-weight:700;font-size:13.5px;letter-spacing:.04em;text-decoration:none}
+.nav a::before{content:"";height:1px;width:32px;background:currentColor;transition:width .2s}
+.nav a:hover,.nav a.on{color:var(--ink)}
+.nav a:hover::before,.nav a.on::before{width:64px}
+@media(max-width:960px){.nav{display:none}}
+.social{display:flex;gap:18px;margin-top:auto;padding-top:32px;flex-wrap:wrap}
+.social a{color:var(--mute);font-weight:600;font-size:15px}
+.social a:hover{color:var(--acc)}
+</style>
+<div class="wrap">
+<aside>
+  <h1>Ala-din Mansouri</h1>
+  <div class="role">Full-stack developer</div>
+  <p class="tag">I build web and mobile apps with React, React Native and Node.js. From the first idea until it's live.</p>
+  <div class="avail"><i></i>Looking for a job, can relocate now</div>
+  <ul class="nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="social">
+    <a href="https://github.com/Mansouri147">GitHub</a>
+    <a href="https://www.linkedin.com/in/mansouri147">LinkedIn</a>
+    <a href="mailto:ala14.man@gmail.com">Email</a>
+    <a href="https://wa.me/21693038620">WhatsApp</a>
+  </div>
+</aside>
+
 <main>
+<style>
+main{padding:80px 0 40px}
+@media(max-width:960px){main{padding-top:24px}}
+section{margin-bottom:96px}
+.label{display:none;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--ink);margin-bottom:20px}
+@media(max-width:960px){.label{display:block;position:sticky;top:0;background:var(--bg);padding:14px 0;margin:0 0 12px;z-index:2}}
+#about p{color:var(--mute);margin:0 0 16px}
+#about b{color:var(--ink);font-weight:700}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+</style>
+<section id="about">
+  <div class="label">ABOUT</div>
+  <p class="rv">Hi, I'm Ala. I've been building apps for about <b>5 years</b>. I started in Tunis at Hexastack, where I built the first version of a psychotherapy app for a German startup. Later the same startup, <b>Elona Health</b>, hired me directly and I worked with them for 2.5 years on their mobile apps, website and backend.</p>
+  <p class="rv">In between I spent a year at <b>Fulfillment Bridge</b>, building an internal ERP for e-commerce logistics. That's where I learned how much a good back office can save a company.</p>
+  <p class="rv">Since March 2026 I run my own small perfume brand, <b>ELYAN</b>. I do all the tech myself: the store, a chat bot that takes orders in Tunisian dialect, and automatic WhatsApp updates for customers.</p>
+  <p class="rv">Now I want to get back into a team. I live in Tunis and I can relocate right away, or work remote.</p>
+</section>
 
-<h1>Ala-din Mansouri</h1>
-<p class="sub">Full-stack developer, Tunis</p>
+<style>
+.job{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:20px;padding:22px;margin:0 -22px 8px;border-radius:12px;transition:background .2s,box-shadow .2s}
+.job:hover{background:var(--card);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35)}
+.when{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.03em;padding-top:3px}
+.job h3{font-size:17.5px;font-weight:700}
+.job .co{color:var(--acc);font-weight:600;font-size:15px;margin:2px 0 10px}
+.job p{color:var(--mute);margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--chip);color:var(--acc)}
+@media(max-width:560px){.job{grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 8px;padding:16px 0}.job:hover{background:none;box-shadow:none}}
+</style>
+<section id="work">
+  <div class="label">WORK</div>
+  <div id="jobs"></div>
+</section>
 
-<p>Hi, I'm Ala. I've been building web and mobile apps for about 5 years, mostly with React, React Native and Node.js. I like working on a feature from the first idea until it's live, front and back.</p>
-<p>My last job was at Elona Health, a German startup making psychotherapy apps. Since March 2026 I'm running my own small perfume brand, ELYAN, where I do all the tech myself.</p>
-<p>I'm looking for a new full-stack or React Native job. I can relocate right away, or work remote.</p>
-<p><a href="mailto:ala14.man@gmail.com">ala14.man@gmail.com</a> &nbsp;/&nbsp; <a href="https://github.com/Mansouri147">GitHub</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/mansouri147">LinkedIn</a></p>
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:20px;padding:22px;margin:0 -22px 8px;border-radius:12px;transition:background .2s,box-shadow .2s}
+.proj:hover{background:var(--card);box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(0,0,0,.35)}
+.ic{width:96px;height:72px;border-radius:10px;background:var(--chip);display:grid;place-items:center;color:var(--acc)}
+.ic svg{width:40px;height:40px}
+.proj h3{font-size:17.5px;font-weight:700}
+.proj p{color:var(--mute);margin:6px 0 10px}
+.proj .links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600;font-size:15px;margin-bottom:10px}
+@media(max-width:560px){.proj{grid-template-columns:minmax(0,1fr);margin:0 0 8px;padding:16px 0}.proj:hover{background:none;box-shadow:none}.ic{width:64px;height:48px}.ic svg{width:28px;height:28px}}
+</style>
+<section id="projects">
+  <div class="label">PROJECTS</div>
+  <div id="proj"></div>
+</section>
 
-<h2>Work</h2>
+<style>
+.sk{display:grid;gap:22px}
+.sk h3{font-size:14px;font-weight:800;letter-spacing:.04em;margin-bottom:10px}
+.extra{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.extra div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.extra h3{font-size:15px;margin-bottom:6px}
+.extra p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section id="skills">
+  <div class="label">SKILLS</div>
+  <div class="sk" id="sk"></div>
+  <div class="extra">
+    <div class="rv"><h3>Certificate</h3><p>Node.js Application Development (LFW211), The Linux Foundation, 2024</p></div>
+    <div class="rv"><h3>Languages</h3><p>Arabic (native), English (fluent), French (professional), German (A2, learning)</p></div>
+  </div>
+</section>
 
-<div class="item">
-<div class="row"><h3>ELYAN, founder</h3><span>2026 to now</span></div>
-<ul>
-<li>Built the online store <a href="https://elyan.store">elyan.store</a> with React, Node.js/Express and PostgreSQL, hosted on Railway.</li>
-<li>Wrote a bot that answers Instagram and Facebook messages in Tunisian dialect and takes orders in the chat.</li>
-<li>Set up WhatsApp messages for customers when their order is on the way (SMS if WhatsApp fails).</li>
-<li>Found and closed some unprotected admin routes, fixed slow page loads, set up Meta Pixel and Conversions API.</li>
-</ul>
-</div>
-
-<div class="item">
-<div class="row"><h3>Elona Health GmbH, fullstack developer</h3><span>2023 to 2026, remote (Düsseldorf)</span></div>
-<ul>
-<li>Worked on 2 React Native apps for iOS and Android, the website, React admin dashboards and the Node.js backend (services + SQL).</li>
-<li>Real-time stuff with WebSockets, push notifications with Firebase, animations with Reanimated, translations with i18next.</li>
-<li>Wrote tests, did code reviews, handled release branches and store releases, used Docker.</li>
-<li>Helped with BSI security documentation, because it's a medical app (DiGA) in Germany.</li>
-</ul>
-</div>
-
-<div class="item">
-<div class="row"><h3>Fulfillment Bridge, full stack engineer</h3><span>2022 to 2023</span></div>
-<ul>
-<li>Built an internal ERP for an e-commerce fulfillment company: orders, finance, logistics and call-center work.</li>
-<li>Connected APIs from different suppliers so orders were processed automatically.</li>
-<li>Moved services to Google Cloud and fixed Kubernetes problems. Also helped new people in the team.</li>
-</ul>
-</div>
-
-<div class="item">
-<div class="row"><h3>Hexastack, developer</h3><span>2020 to 2022</span></div>
-<ul>
-<li>Built the first version of the Elona Health app for the client. That's how I ended up working with them later.</li>
-</ul>
-</div>
-
-<h2>Things I built</h2>
-
-<div class="item">
-<h3>elona therapy and elona explore</h3>
-<p>The two Elona apps I worked on. You can find them on Google Play: <a href="https://play.google.com/store/apps/details?id=health.elona.elonatherapy">elona therapy</a>, <a href="https://play.google.com/store/apps/details?id=health.elona.elonaexplore">elona explore</a>.</p>
-</div>
-
-<div class="item">
-<h3>Order bot for Instagram and Messenger</h3>
-<p>Small sellers in Tunisia get their orders in DMs and then copy them by hand to the delivery company. I made a webhook with an LLM (Llama 3.3 on Groq) that talks with the customer, takes the order and sends it to the store by API.</p>
-</div>
-
-<div class="item">
-<h3>WhatsApp order updates</h3>
-<p>When the delivery company marks a parcel as in transit, the customer gets a WhatsApp message. Made with Make, the WhatsApp Cloud API and Twilio for SMS.</p>
-</div>
-
-<div class="item">
-<h3>Inside Node</h3>
-<p>A side project: a small web game to learn how Node.js works inside. You guess what the event loop will do, then you watch it run. I started it while preparing for interviews, because I learn better by seeing than by memorizing.</p>
-</div>
-
-<h2>Skills</h2>
-<ul class="plain">
-<li><b>Every day:</b> JavaScript, TypeScript, React, React Native, Expo, Node.js, Express, PostgreSQL, Git</li>
-<li><b>Also used:</b> Redux, MobX, Zustand, GraphQL, gRPC, RabbitMQ, Moleculer, Java with Spring Boot, Django, Go, Python</li>
-<li><b>DevOps:</b> Docker, Kubernetes, Google Cloud, GitLab CI/CD, Cloudflare, Railway, Linux (Arch is my daily system)</li>
-<li><b>Testing:</b> Jest, Appium, WebdriverIO, BrowserStack</li>
-<li><b>Tools:</b> Jira, Confluence, Figma, Strapi, Metabase, Make, Claude Code</li>
-</ul>
-<p class="small">Certificate: Node.js Application Development (LFW211), The Linux Foundation, 2024.</p>
-<p class="small">Languages: Arabic (native), English (fluent), French (professional), German (A2, still learning).</p>
-
-<h2>Contact</h2>
-<p>Email: <a href="mailto:ala14.man@gmail.com">ala14.man@gmail.com</a><br>
-Phone / WhatsApp: <a href="https://wa.me/21693038620">+216 93 038 620</a><br>
-GitHub: <a href="https://github.com/Mansouri147">github.com/Mansouri147</a><br>
-LinkedIn: <a href="https://www.linkedin.com/in/mansouri147">linkedin.com/in/mansouri147</a></p>
-
-<footer>Made by me, hosted on GitHub Pages. Last update: December 2026.</footer>
-
+<style>
+#contact h2{font-size:clamp(30px,4vw,40px);font-weight:800;margin-bottom:12px}
+#contact>p{color:var(--mute);margin:0 0 24px;max-width:52ch}
+.cl{display:grid;gap:10px}
+.cl a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;text-decoration:none;transition:border-color .2s,transform .2s}
+.cl a span{color:var(--mute);font-weight:500}
+.cl a:hover{border-color:var(--acc);transform:translateX(4px)}
+footer{color:var(--mute);font-size:14px;padding:24px 0 48px}
+</style>
+<section id="contact">
+  <div class="label">CONTACT</div>
+  <h2 class="rv">Let's work together</h2>
+  <p class="rv">If you have a role in your team, send me a message. I usually answer the same day.</p>
+  <div class="cl">
+    <a class="rv" href="mailto:ala14.man@gmail.com"><span>Email</span>ala14.man@gmail.com</a>
+    <a class="rv" href="https://wa.me/21693038620"><span>Phone / WhatsApp</span>+216 93 038 620</a>
+    <a class="rv" href="https://github.com/Mansouri147"><span>GitHub</span>Mansouri147</a>
+    <a class="rv" href="https://www.linkedin.com/in/mansouri147"><span>LinkedIn</span>mansouri147</a>
+  </div>
+  <footer>Made by me in Tunis, hosted on GitHub Pages. Last update: December 2026.</footer>
+</section>
 </main>
+</div>
+
+<script>
+{
+const jobs=[
+ {w:"2026 to now",t:"Founder",co:"ELYAN, Tunis",d:"Built and run the online store elyan.store. Wrote a bot that answers Instagram and Facebook messages in Tunisian dialect and takes orders in the chat. Set up WhatsApp updates when an order is on the way. Closed some unprotected admin routes and fixed slow loading.",k:["React","Node.js","Express","PostgreSQL","Railway","Meta API"]},
+ {w:"2023 to 2026",t:"Fullstack developer",co:"Elona Health GmbH, Düsseldorf (remote)",d:"Worked on 2 React Native apps for iOS and Android, the website, React admin dashboards and the Node.js backend. Real-time features with WebSockets, push notifications, tests, code reviews, release branches and store releases. Helped with BSI security docs for the German medical app rules (DiGA).",k:["React Native","Expo","Zustand","Node.js","WebSockets","Docker","Jest"]},
+ {w:"2022 to 2023",t:"Full stack engineer",co:"Fulfillment Bridge, Tunis",d:"Built an internal ERP for an e-commerce fulfillment company: orders, finance, logistics and call-center work. Connected supplier APIs so orders ran automatically. Moved services to Google Cloud and helped new people in the team.",k:["Node.js","React","GCP","Kubernetes","REST APIs"]},
+ {w:"2020 to 2022",t:"Developer",co:"Hexastack, Tunis",d:"Built the first version of the Elona Health app for the client. That's how I ended up working with them later.",k:["React Native","Node.js"]}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job rv"><div class="when">${j.w}</div><div><h3>${j.t}</h3><div class="co">${j.co}</div><p>${j.d}</p><div class="chips">${j.k.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+
+const svg={
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5" stroke-linecap="round"/></svg>',
+ truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2.5 6h11v9h-11zM13.5 9h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>',
+ shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 9h16l-1 11H5z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2" stroke-linecap="round"/></svg>',
+ loop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M17.5 2.5v4h-4"/></svg>'
+};
+const proj=[
+ {i:"phone",t:"elona therapy and elona explore",d:"The two psychotherapy apps I worked on at Elona Health, for iOS and Android.",l:[["elona therapy on Google Play","https://play.google.com/store/apps/details?id=health.elona.elonatherapy"],["elona explore on Google Play","https://play.google.com/store/apps/details?id=health.elona.elonaexplore"]],k:["React Native","Expo","Reanimated","i18next"]},
+ {i:"shop",t:"elyan.store",d:"The store for my perfume brand. One-step cash-on-delivery order form, admin dashboard and ad tracking. I built it, secured it and host it myself.",l:[["Visit elyan.store","https://elyan.store"]],k:["React","Node.js","PostgreSQL"]},
+ {i:"chat",t:"Order bot for Instagram and Messenger",d:"Small sellers in Tunisia get orders in DMs and copy them by hand to the delivery company. This webhook talks with the customer in Tunisian dialect, takes the order and sends it to the store by API.",l:[],k:["Node.js","Meta Webhooks","Llama 3.3","Groq"]},
+ {i:"truck",t:"WhatsApp order updates",d:"When the delivery company marks a parcel as in transit, the customer gets a WhatsApp message. If WhatsApp fails, an SMS goes out instead.",l:[],k:["WhatsApp Cloud API","Make","Twilio"]},
+ {i:"loop",t:"Inside Node",d:"A side project: a small web game to learn how Node.js works inside. You guess what the event loop will do, then you watch it run. I learn better by seeing than by memorizing.",l:[],k:["JavaScript","Node.js"]}
+];
+document.getElementById('proj').innerHTML=proj.map(p=>`<div class="proj rv"><div class="ic">${svg[p.i]}</div><div><h3>${p.t}</h3><p>${p.d}</p>${p.l.length?`<div class="links">${p.l.map(([a,h])=>`<a href="${h}">${a} ↗</a>`).join('')}</div>`:''}<div class="chips">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+
+const sk=[
+ ["What I use every day",["JavaScript","TypeScript","React","React Native","Expo","Node.js","Express","PostgreSQL","Git"]],
+ ["Also worked with",["Redux","MobX","Zustand","GraphQL","gRPC","RabbitMQ","Moleculer","Spring Boot","Django","Go","Python"]],
+ ["DevOps",["Docker","Kubernetes","Google Cloud","GitLab CI/CD","Cloudflare","Railway","Linux"]],
+ ["Testing and tools",["Jest","Appium","WebdriverIO","BrowserStack","Jira","Figma","Make","Claude Code"]]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,a])=>`<div class="rv"><h3>${h}</h3><div class="chips">${a.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const links=[...document.querySelectorAll('.nav a')];
+const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s=>so.observe(s));
+
+const g=document.getElementById('glow');
+addEventListener('pointermove',e=>{g.style.setProperty('--x',e.clientX+'px');g.style.setProperty('--y',e.clientY+'px')});
+}
+</script>
 </body>
 </html>
