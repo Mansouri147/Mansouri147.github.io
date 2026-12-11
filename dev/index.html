@@ -54,6 +54,7 @@ aside h1{font-size:clamp(38px,5vw,52px);font-weight:800;letter-spacing:-.02em}
   <p class="tag">I build web and mobile apps with React, React Native and Node.js. From the first idea until it's live.</p>
   <div class="avail"><i></i>Looking for a job, can relocate now</div>
   <ul class="nav">
+    <li><a href="#game">Node City</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -80,11 +81,53 @@ section{margin-bottom:96px}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .rv.in{opacity:1;transform:none}
 </style>
+
+<style>
+#game{background:#0b2a20;color:#e4f3ec;border-radius:16px;padding:clamp(22px,4vw,34px);margin-bottom:80px;box-shadow:0 20px 50px -30px rgba(0,0,0,.6)}
+#game .new{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 11px;border-radius:999px;background:#6ee7b7;color:#0b2a20;margin-bottom:14px}
+#game h2{font-size:clamp(28px,4vw,36px);font-weight:800}
+#game .hook{color:#e4f3ec;font-size:18px;font-weight:600;margin:10px 0 18px;max-width:46ch}
+#game p{color:#a9c9bb;margin:0 0 16px}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0;position:relative}
+.loop div{background:#12392c;border:1px solid #1f5442;border-radius:10px;padding:10px 8px;text-align:center;font-size:13px;font-weight:700;color:#cfe9dd}
+.loop small{display:block;font-weight:500;color:#7fb3a0;font-size:12px}
+.loop div{animation:lit 4s infinite}
+.loop div:nth-child(2){animation-delay:1s}.loop div:nth-child(3){animation-delay:2s}.loop div:nth-child(4){animation-delay:3s}
+@keyframes lit{0%,20%{background:#1d6b50;border-color:#6ee7b7}25%,100%{background:#12392c;border-color:#1f5442}}
+@media(max-width:480px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#game ul{margin:0 0 22px;padding-left:20px;color:#cfe9dd}
+#game li{margin:4px 0}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.play a.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#6ee7b7;color:#0b2a20;font-weight:800;text-decoration:none;transition:transform .2s}
+.play a.btn:hover{transform:translateY(-2px)}
+.play span{color:#7fb3a0;font-size:14px}
+</style>
+<section id="game" class="rv">
+  <span class="new">Latest project</span>
+  <h2>Node City</h2>
+  <p class="hook">Everyone learns the Node.js event loop from diagrams. I wanted to see it run, so I built a game for it.</p>
+  <p>When I prepared for interviews, I looked for a real interactive way to understand Node from the inside. I found only small visualizers and quizzes. So I made Node City: your server is a city, and you watch every request travel through it.</p>
+  <div class="loop" aria-label="Event loop phases">
+    <div>Timers<small>setTimeout</small></div>
+    <div>Poll<small>I/O</small></div>
+    <div>Check<small>setImmediate</small></div>
+    <div>Thread pool<small>4 workers</small></div>
+  </div>
+  <ul>
+    <li>Requests arrive and wait in the queues, nextTick and promises go first</li>
+    <li>The thread pool has 4 workers, so the 5th heavy task has to wait</li>
+    <li>One CPU-heavy request freezes the whole city, and you fix it</li>
+  </ul>
+  <div class="play">
+    <a class="btn" href="https://mansouri147.itch.io/node-city">Play in your browser ↗</a>
+    <span>Free on itch.io, made with Godot</span>
+  </div>
+</section>
 <section id="about">
   <div class="label">ABOUT</div>
   <p class="rv">Hi, I'm Ala. I've been building apps for about <b>5 years</b>. I started in Tunis at Hexastack, where I built the first version of a psychotherapy app for a German startup. Later the same startup, <b>Elona Health</b>, hired me directly and I worked with them for 2.5 years on their mobile apps, website and backend.</p>
   <p class="rv">In between I spent a year at <b>Fulfillment Bridge</b>, building an internal ERP for e-commerce logistics. That's where I learned how much a good back office can save a company.</p>
-  <p class="rv">Since March 2026 I run my own small perfume brand, <b>ELYAN</b>. I do all the tech myself: the store, a chat bot that takes orders in Tunisian dialect, and automatic WhatsApp updates for customers. In my free time I made <a href="https://mansouri147.itch.io/node-city">Node City</a>, a small game that shows how Node.js works inside.</p>
+  <p class="rv">Since March 2026 I run my own small perfume brand, <b>ELYAN</b>. I do all the tech myself: the store, a chat bot that takes orders in Tunisian dialect, and automatic WhatsApp updates for customers.</p>
   <p class="rv">Now I want to get back into a team. I live in Tunis and I can relocate right away, or work remote.</p>
 </section>
 
@@ -181,9 +224,7 @@ const proj=[
  {i:"phone",t:"elona therapy and elona explore",d:"The two psychotherapy apps I worked on at Elona Health, for iOS and Android.",l:[["elona therapy on Google Play","https://play.google.com/store/apps/details?id=health.elona.elonatherapy"],["elona explore on Google Play","https://play.google.com/store/apps/details?id=health.elona.elonaexplore"]],k:["React Native","Expo","Reanimated","i18next"]},
  {i:"shop",t:"elyan.store",d:"The store for my perfume brand. One-step cash-on-delivery order form, admin dashboard and ad tracking. I built it, secured it and host it myself.",l:[["Visit elyan.store","https://elyan.store"]],k:["React","Node.js","PostgreSQL"]},
  {i:"chat",t:"Order bot for Instagram and Messenger",d:"Small sellers in Tunisia get orders in DMs and copy them by hand to the delivery company. This webhook talks with the customer in Tunisian dialect, takes the order and sends it to the store by API.",l:[],k:["Node.js","Meta Webhooks","Llama 3.3","Groq"]},
- {i:"truck",t:"WhatsApp order updates",d:"When the delivery company marks a parcel as in transit, the customer gets a WhatsApp message. If WhatsApp fails, an SMS goes out instead.",l:[],k:["WhatsApp Cloud API","Make","Twilio"]},
- {i:"loop",t:"Node City",d:"A side project: a 3D game that shows how Node.js really works inside. Your server is a city: requests come in, the event loop and the thread pool work, and you keep it running under load. It started as Inside Node, a small 2D version where you guess what the event loop will do and then watch it run. I learn better by seeing than by memorizing.",l:[["Play it on itch.io","https://mansouri147.itch.io/node-city"]],k:["Godot","Node.js","Game design"]}
-];
+ {i:"truck",t:"WhatsApp order updates",d:"When the delivery company marks a parcel as in transit, the customer gets a WhatsApp message. If WhatsApp fails, an SMS goes out instead.",l:[],k:["WhatsApp Cloud API","Make","Twilio"]}];
 document.getElementById('proj').innerHTML=proj.map(p=>`<div class="proj rv"><div class="ic">${svg[p.i]}</div><div><h3>${p.t}</h3><p>${p.d}</p>${p.l.length?`<div class="links">${p.l.map(([a,h])=>`<a href="${h}">${a} ↗</a>`).join('')}</div>`:''}<div class="chips">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
 
 const sk=[
