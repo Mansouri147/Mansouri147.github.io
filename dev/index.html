@@ -84,7 +84,7 @@ section{margin-bottom:96px}
   <div class="label">ABOUT</div>
   <p class="rv">Hi, I'm Ala. I've been building apps for about <b>5 years</b>. I started in Tunis at Hexastack, where I built the first version of a psychotherapy app for a German startup. Later the same startup, <b>Elona Health</b>, hired me directly and I worked with them for 2.5 years on their mobile apps, website and backend.</p>
   <p class="rv">In between I spent a year at <b>Fulfillment Bridge</b>, building an internal ERP for e-commerce logistics. That's where I learned how much a good back office can save a company.</p>
-  <p class="rv">Since March 2026 I run my own small perfume brand, <b>ELYAN</b>. I do all the tech myself: the store, a chat bot that takes orders in Tunisian dialect, and automatic WhatsApp updates for customers.</p>
+  <p class="rv">Since March 2026 I run my own small perfume brand, <b>ELYAN</b>. I do all the tech myself: the store, a chat bot that takes orders in Tunisian dialect, and automatic WhatsApp updates for customers. In my free time I made <a href="https://mansouri147.itch.io/node-city">Node City</a>, a small game that shows how Node.js works inside.</p>
   <p class="rv">Now I want to get back into a team. I live in Tunis and I can relocate right away, or work remote.</p>
 </section>
 
@@ -182,7 +182,7 @@ const proj=[
  {i:"shop",t:"elyan.store",d:"The store for my perfume brand. One-step cash-on-delivery order form, admin dashboard and ad tracking. I built it, secured it and host it myself.",l:[["Visit elyan.store","https://elyan.store"]],k:["React","Node.js","PostgreSQL"]},
  {i:"chat",t:"Order bot for Instagram and Messenger",d:"Small sellers in Tunisia get orders in DMs and copy them by hand to the delivery company. This webhook talks with the customer in Tunisian dialect, takes the order and sends it to the store by API.",l:[],k:["Node.js","Meta Webhooks","Llama 3.3","Groq"]},
  {i:"truck",t:"WhatsApp order updates",d:"When the delivery company marks a parcel as in transit, the customer gets a WhatsApp message. If WhatsApp fails, an SMS goes out instead.",l:[],k:["WhatsApp Cloud API","Make","Twilio"]},
- {i:"loop",t:"Inside Node",d:"A side project: a small web game to learn how Node.js works inside. You guess what the event loop will do, then you watch it run. I learn better by seeing than by memorizing.",l:[],k:["JavaScript","Node.js"]}
+ {i:"loop",t:"Node City",d:"A side project: a 3D game that shows how Node.js really works inside. Your server is a city: requests come in, the event loop and the thread pool work, and you keep it running under load. It started as Inside Node, a small 2D version where you guess what the event loop will do and then watch it run. I learn better by seeing than by memorizing.",l:[["Play it on itch.io","https://mansouri147.itch.io/node-city"]],k:["Godot","Node.js","Game design"]}
 ];
 document.getElementById('proj').innerHTML=proj.map(p=>`<div class="proj rv"><div class="ic">${svg[p.i]}</div><div><h3>${p.t}</h3><p>${p.d}</p>${p.l.length?`<div class="links">${p.l.map(([a,h])=>`<a href="${h}">${a} ↗</a>`).join('')}</div>`:''}<div class="chips">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
 
